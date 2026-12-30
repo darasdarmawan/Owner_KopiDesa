@@ -20,7 +20,7 @@
   };
 
   const SEED_VERSION_KEY = 'kd_seed_version';
-  const SEED_VERSION = 'taxonomy-v1';
+  const SEED_VERSION = 'taxonomy-v2';
 
   const SEED_KATEGORI = [
     { id: 'kat-lauk', nama: 'Lauk', jenis: 'Prasmanan' },
@@ -518,6 +518,57 @@
     },
   ];
 
+  const MENU_PHOTOS = {
+    "menu-1": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Nasi_Gudeg.jpg/500px-Nasi_Gudeg.jpg",
+    "menu-2": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Opor_Ayam_Telur_Pindang.JPG/500px-Opor_Ayam_Telur_Pindang.JPG",
+    "menu-3": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Ayam_goreng_in_Jakarta.JPG/500px-Ayam_goreng_in_Jakarta.JPG",
+    "menu-4": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Gurame_Goreng_Kipas_2.JPG/500px-Gurame_Goreng_Kipas_2.JPG",
+    "menu-5": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Cafe-frape-glas-holztisch-unscharf.jpg/500px-Cafe-frape-glas-holztisch-unscharf.jpg",
+    "menu-6": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Segelas_kopi_susu_di_Pangkalpinang_Oktober_2022.jpg/500px-Segelas_kopi_susu_di_Pangkalpinang_Oktober_2022.jpg",
+    "menu-7": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Krecek_Yogyakarta.jpg/500px-Krecek_Yogyakarta.jpg",
+    "menu-8": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Tempe_Orek.jpg/500px-Tempe_Orek.jpg",
+    "menu-9": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Sayur_asem_vegetable_soup.jpg/500px-Sayur_asem_vegetable_soup.jpg",
+    "menu-10": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Lalab_platter_and_Sambal.jpg/500px-Lalab_platter_and_Sambal.jpg",
+    "menu-11": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Nasi_Goreng_Kampung_%2811967588375%29.jpg/500px-Nasi_Goreng_Kampung_%2811967588375%29.jpg",
+    "menu-12": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Soto_ayam.JPG/500px-Soto_ayam.JPG",
+    "menu-13": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Nasi_Gudeg.jpg/500px-Nasi_Gudeg.jpg",
+    "menu-14": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Ayam_penyet.JPG/500px-Ayam_penyet.JPG",
+    "menu-15": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Gurame_bakar_kecap_2.JPG/500px-Gurame_bakar_kecap_2.JPG",
+    "menu-16": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Sate_ayam-1.JPG/500px-Sate_ayam-1.JPG",
+    "menu-17": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Rawon_Setan_II.jpg/500px-Rawon_Setan_II.jpg",
+    "menu-18": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Tongseng_Dish.jpg/500px-Tongseng_Dish.jpg",
+    "menu-19": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Aglio_e_olio.jpg/500px-Aglio_e_olio.jpg",
+    "menu-20": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Espaguetis_carbonara.jpg/500px-Espaguetis_carbonara.jpg",
+    "menu-21": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Salisbury_steak_with_brown_sauce.jpg/500px-Salisbury_steak_with_brown_sauce.jpg",
+    "menu-22": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Steak_with_shitaki_mushrooms.jpg/500px-Steak_with_shitaki_mushrooms.jpg",
+    "menu-23": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Fish_and_chips_blackpool.jpg/500px-Fish_and_chips_blackpool.jpg",
+    "menu-24": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/RedDot_Burger.jpg/500px-RedDot_Burger.jpg",
+    "menu-25": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Club_sandwich_at_Caf%C3%A9_Picnic.jpg/500px-Club_sandwich_at_Caf%C3%A9_Picnic.jpg",
+    "menu-26": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Katsudon_001.jpg/500px-Katsudon_001.jpg",
+    "menu-27": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Gyuu-don_001.jpg/500px-Gyuu-don_001.jpg",
+    "menu-28": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Salmon_Teriyaki.jpg/500px-Salmon_Teriyaki.jpg",
+    "menu-29": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg/500px-Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg",
+    "menu-30": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Sushi_platter.jpg/500px-Sushi_platter.jpg",
+    "menu-31": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Cireng_di_kafe.jpg/500px-Cireng_di_kafe.jpg",
+    "menu-32": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Risole1.JPG/500px-Risole1.JPG",
+    "menu-33": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/French_Fries.JPG/500px-French_Fries.JPG",
+    "menu-34": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Gulab-jamun-wallpaper-1.jpg/500px-Gulab-jamun-wallpaper-1.jpg",
+    "menu-35": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Mendoan.jpg/500px-Mendoan.jpg",
+    "menu-36": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%A8%E3%83%9D%E3%83%B3%E9%85%A2%E3%81%AE%E3%81%9F%E3%81%93%E7%84%BC%E3%81%8D.jpg/500px-%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%A8%E3%83%9D%E3%83%B3%E9%85%A2%E3%81%AE%E3%81%9F%E3%81%93%E7%84%BC%E3%81%8D.jpg",
+    "menu-37": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Tempura_01.jpg/500px-Tempura_01.jpg",
+    "menu-38": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Caesar_salad_%282%29.jpg/500px-Caesar_salad_%282%29.jpg",
+    "menu-39": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Miso_Soup_001.jpg/500px-Miso_Soup_001.jpg",
+    "menu-40": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg/500px-Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg",
+    "menu-41": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Cappuccino_in_original.jpg/500px-Cappuccino_in_original.jpg",
+    "menu-42": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Caffe_Latte_at_Pulse_Cafe.jpg/500px-Caffe_Latte_at_Pulse_Cafe.jpg",
+    "menu-43": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Espresso_Americano.jpeg/500px-Espresso_Americano.jpeg",
+    "menu-44": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Javanese_Kopi_Tubruk.jpg/500px-Javanese_Kopi_Tubruk.jpg",
+    "menu-45": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Viet-coffee.jpg/500px-Viet-coffee.jpg",
+  };
+  SEED_MENU.forEach((m) => {
+    if (!m.foto && MENU_PHOTOS[m.id]) m.foto = MENU_PHOTOS[m.id];
+  });
+
   const SEED_PAJAK = 10;
 
   function loadJson(key, fallback) {
@@ -617,10 +668,26 @@
       db.predikat = mp.result;
       db.menu = mm.result;
 
+      // Backfill matching photos for seeded menus that don't have a photo yet
+      let fotoChanged = false;
+      const photoByName = new Map(
+        SEED_MENU.filter((m) => m.foto).map((m) => [normalizeMenuNameKey(m.nama), m.foto])
+      );
+      db.menu.forEach((item) => {
+        if (!item.foto) {
+          const fallbackUrl =
+            MENU_PHOTOS[item.id] || photoByName.get(normalizeMenuNameKey(item.nama)) || '';
+          if (fallbackUrl) {
+            item.foto = fallbackUrl;
+            fotoChanged = true;
+          }
+        }
+      });
+
       if (mk.changed) saveKey(STORAGE_KEYS.kategori, db.kategori);
       if (ms.changed) saveKey(STORAGE_KEYS.subkategori, db.subkategori);
       if (mp.changed) saveKey(STORAGE_KEYS.predikat, db.predikat);
-      if (mm.changed) saveKey(STORAGE_KEYS.menu, db.menu);
+      if (mm.changed || fotoChanged) saveKey(STORAGE_KEYS.menu, db.menu);
 
       didUpgradeSeed = mm.changed;
       localStorage.setItem(SEED_VERSION_KEY, SEED_VERSION);
@@ -668,7 +735,9 @@
     ow02: {
       view: 'main', // 'main' | 'compare-result'
       timeline: '', // '' | 'mingguan' | 'bulanan' | 'tahunan' | 'kustom'
-      period: null, // populated after user selects a timeline
+      period: null, // populated ONLY after user selects date/month/year
+      draftMonth: '',
+      draftYear: '',
       compareP1: null,
       compareP2: null,
       compareDraft: null, // modal draft while BANDINGKAN 2 PERIODE is open
@@ -678,7 +747,9 @@
     ow03: {
       view: 'main', // 'main' | 'compare-result'
       timeline: '', // '' | 'mingguan' | 'bulanan' | 'tahunan' | 'kustom'
-      period: null, // populated after user selects a timeline
+      period: null, // populated ONLY after user selects date/month/year
+      draftMonth: '',
+      draftYear: '',
       selectedMenuId: '',
       compareMenu1: '',
       compareMenu2: '',
@@ -694,6 +765,7 @@
   const mainEl = document.getElementById('main-content');
   const modalRoot = document.getElementById('modal-root');
   const toastRoot = document.getElementById('toast-root');
+  const headerEl = document.getElementById('app-header');
   const maintabButtons = document.querySelectorAll('.maintab-btn');
   const subtabNavEl = document.getElementById('subtab-nav');
 
@@ -988,7 +1060,7 @@
         const katSubtitle = [kat?.nama, sub?.nama].filter(Boolean).join(' · ');
 
         const thumbHtml = item.foto
-          ? `<img src="${escapeHtml(item.foto)}" alt="${escapeHtml(item.nama)}" class="w-12 h-12 rounded-[8px] object-cover border border-line bg-cream mx-auto" />`
+          ? `<img src="${escapeHtml(item.foto)}" alt="${escapeHtml(item.nama)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-[8px] object-cover border border-line bg-cream mx-auto" /><div style="display:none" class="w-12 h-12 rounded-[8px] border border-line bg-cream flex-col items-center justify-center text-ink-muted mx-auto"><i data-lucide="image" class="w-4 h-4" stroke-width="1.5"></i><span class="text-[9px] font-medium uppercase tracking-wide mt-0.5">Foto</span></div>`
           : `<div class="w-12 h-12 rounded-[8px] border border-line bg-cream flex flex-col items-center justify-center text-ink-muted mx-auto">
                <i data-lucide="image" class="w-4 h-4" stroke-width="1.5"></i>
                <span class="text-[9px] font-medium uppercase tracking-wide mt-0.5">Foto</span>
@@ -2878,7 +2950,7 @@
     const katPath = [item.jenis, kat?.nama, sub?.nama].filter(Boolean).join(' > ');
 
     const photoHtml = item.foto
-      ? `<img src="${escapeHtml(item.foto)}" alt="${escapeHtml(item.nama)}" class="w-full h-full object-cover" />`
+      ? `<img src="${escapeHtml(item.foto)}" alt="${escapeHtml(item.nama)}" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" /><div style="display:none" class="flex-col items-center justify-center text-ink-muted"><i data-lucide="image" class="w-8 h-8 mb-1.5" stroke-width="1.5"></i><span class="text-[12px] font-semibold uppercase tracking-wider">Foto Menu</span></div>`
       : `<div class="flex flex-col items-center justify-center text-ink-muted">
            <i data-lucide="image" class="w-8 h-8 mb-1.5" stroke-width="1.5"></i>
            <span class="text-[12px] font-semibold uppercase tracking-wider">Foto Menu</span>
@@ -2996,7 +3068,18 @@
   // --------------------------------------------------------------------------
   // 10. MASTER RENDER
   // --------------------------------------------------------------------------
+  function isCompareResultActive() {
+    return (
+      state.mainTab === 'laporan' &&
+      ((state.reportSubtab === 'keuntungan' && state.ow02.view === 'compare-result') ||
+        (state.reportSubtab === 'tren' && state.ow03.view === 'compare-result'))
+    );
+  }
+
   function render() {
+    if (headerEl) {
+      headerEl.classList.toggle('hidden', isCompareResultActive());
+    }
     updateSubtabBar();
 
     if (state.mainTab === 'laporan') {
@@ -4909,43 +4992,61 @@
     }
 
     if (timeline === 'bulanan') {
-      const selYear = period && period.type === 'bulanan' ? period.year : today.getFullYear();
-      const selMonth = period && period.type === 'bulanan' ? period.month : today.getMonth();
+      const mod = state[scope];
+      const selYear =
+        period && period.type === 'bulanan'
+          ? period.year
+          : mod && mod.draftYear !== ''
+            ? mod.draftYear
+            : '';
+      const selMonth =
+        period && period.type === 'bulanan'
+          ? period.month
+          : mod && mod.draftMonth !== ''
+            ? mod.draftMonth
+            : '';
       return `
         <div class="flex items-start gap-3 flex-wrap">
-          <div class="w-[180px]">
+          <div class="w-[190px]">
             <label for="${scope}-month-select" class="block text-[12px] font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
               Bulan
             </label>
             <select
               id="${scope}-month-select"
               data-main-month="${scope}"
-              class="kd-select w-full min-h-[44px] px-3 rounded-[8px] border border-line bg-white text-[14px] font-medium text-ink focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+              class="kd-select w-full min-h-[44px] px-3 rounded-[8px] border border-line bg-white text-[14px] font-medium ${
+                selMonth === '' ? 'text-ink-muted' : 'text-ink'
+              } focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
             >
+              <option value="" ${selMonth === '' ? 'selected' : ''}>-- Pilih bulan --</option>
               ${BULAN_FULL.map((name, idx) => {
                 const isFuture =
-                  selYear > today.getFullYear() ||
-                  (selYear === today.getFullYear() && idx > today.getMonth());
-                return `<option value="${idx}" ${idx === selMonth ? 'selected' : ''} ${
+                  selYear !== '' &&
+                  (selYear > today.getFullYear() ||
+                    (selYear === today.getFullYear() && idx > today.getMonth()));
+                return `<option value="${idx}" ${selMonth !== '' && idx === selMonth ? 'selected' : ''} ${
                   isFuture ? 'disabled' : ''
                 }>${name}</option>`;
               }).join('')}
             </select>
           </div>
 
-          <div class="w-[130px]">
+          <div class="w-[160px]">
             <label for="${scope}-year-select" class="block text-[12px] font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
               Tahun
             </label>
             <select
               id="${scope}-year-select"
               data-main-year="${scope}"
-              class="kd-select w-full min-h-[44px] px-3 rounded-[8px] border border-line bg-white text-[14px] font-medium text-ink tabular-nums focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+              class="kd-select w-full min-h-[44px] px-3 rounded-[8px] border border-line bg-white text-[14px] font-medium ${
+                selYear === '' ? 'text-ink-muted' : 'text-ink'
+              } tabular-nums focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
             >
+              <option value="" ${selYear === '' ? 'selected' : ''}>-- Pilih tahun --</option>
               ${years
                 .slice()
                 .reverse()
-                .map((y) => `<option value="${y}" ${y === selYear ? 'selected' : ''}>${y}</option>`)
+                .map((y) => `<option value="${y}" ${selYear !== '' && y === selYear ? 'selected' : ''}>${y}</option>`)
                 .join('')}
             </select>
           </div>
@@ -4963,22 +5064,25 @@
     }
 
     if (timeline === 'tahunan') {
-      const selYear = period && period.type === 'tahunan' ? period.year : today.getFullYear();
+      const selYear = period && period.type === 'tahunan' ? period.year : '';
       return `
         <div class="flex items-start gap-3 flex-wrap">
-          <div class="w-[160px]">
+          <div class="w-[170px]">
             <label for="${scope}-year-only-select" class="block text-[12px] font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
               Tahun
             </label>
             <select
               id="${scope}-year-only-select"
               data-main-year="${scope}"
-              class="kd-select w-full min-h-[44px] px-3 rounded-[8px] border border-line bg-white text-[14px] font-medium text-ink tabular-nums focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+              class="kd-select w-full min-h-[44px] px-3 rounded-[8px] border border-line bg-white text-[14px] font-medium ${
+                selYear === '' ? 'text-ink-muted' : 'text-ink'
+              } tabular-nums focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
             >
+              <option value="" ${selYear === '' ? 'selected' : ''}>-- Pilih tahun --</option>
               ${years
                 .slice()
                 .reverse()
-                .map((y) => `<option value="${y}" ${y === selYear ? 'selected' : ''}>${y}</option>`)
+                .map((y) => `<option value="${y}" ${selYear !== '' && y === selYear ? 'selected' : ''}>${y}</option>`)
                 .join('')}
             </select>
           </div>
@@ -5042,21 +5146,22 @@
 
   function renderOW02Main() {
     const o = state.ow02;
-    const hasSelection = Boolean(o.timeline && o.period);
-    const series = hasSelection ? buildSeries(o.period, 'profit') : null;
+    const hasTimeline = Boolean(o.timeline);
+    const hasPeriod = Boolean(o.timeline && o.period);
+    const series = hasPeriod ? buildSeries(o.period, 'profit') : null;
     const chartTitle =
       o.timeline === 'kustom'
         ? 'Grafik Keuntungan (Rentang Dipilih)'
         : 'Grafik Keuntungan';
 
-    const periodSectionHtml = hasSelection
+    const periodSectionHtml = hasTimeline
       ? `
           <div class="pt-3 border-t border-line">
             ${renderMainTimelinePeriodControls('ow02', o.timeline, o.period)}
           </div>`
       : '';
 
-    const chartCardHtml = hasSelection
+    const chartCardHtml = hasPeriod
       ? `
         <!-- Chart Card -->
         <div class="bg-white border border-line rounded-[12px] p-4">
@@ -5153,17 +5258,26 @@
     const lbl1 = formatPeriodLabel(p1);
     const lbl2 = formatPeriodLabel(p2);
 
-    const infoNotes = [];
-    if (s1.totalDays !== s2.totalDays) {
-      infoNotes.push('Jumlah hari tiap periode berbeda. Perbandingan memakai rata-rata per hari.');
+    const isDiffDays = s1.totalDays !== s2.totalDays;
+    let shortNote = '';
+    if (isDiffDays) {
+      const shorterLbl = s1.totalDays < s2.totalDays ? lbl1 : lbl2;
+      const shorterDays = Math.min(s1.totalDays, s2.totalDays);
+      shortNote = `${shorterLbl} hanya ${shorterDays} hari. Perbandingan memakai rata-rata per hari.`;
     }
     const r1 = getPeriodRunningNote(p1);
     const r2 = getPeriodRunningNote(p2);
-    if (r1) infoNotes.push(r1);
-    if (r2 && r2 !== r1) infoNotes.push(r2);
+    const runningNotes = [];
+    if (r1) runningNotes.push(r1);
+    if (r2 && r2 !== r1) runningNotes.push(r2);
 
     const diffTotal = Math.abs(s1.totalValue - s2.totalValue);
+    const diffDays = Math.abs(s1.totalDays - s2.totalDays);
+    const diffAvg = Math.abs(s1.avgPerDay - s2.avgPerDay);
     const p1HigherTotal = s1.totalValue > s2.totalValue;
+    const p2HigherTotal = s2.totalValue > s1.totalValue;
+    const p1HigherAvg = s1.avgPerDay > s2.avgPerDay;
+    const p2HigherAvg = s2.avgPerDay > s1.avgPerDay;
 
     let summarySentence = 'Tidak ada selisih';
     if (diffTotal > 0) {
@@ -5172,60 +5286,89 @@
       }`;
     }
 
+    const upArrow = `<i data-lucide="arrow-up" class="w-4 h-4 text-ink inline-block mr-1 align-text-bottom shrink-0" stroke-width="2"></i>`;
+
+    const summaryTableHtml = isDiffDays
+      ? `
+        <div class="bg-white border border-line rounded-[12px] overflow-x-auto">
+          <table class="w-full border-collapse">
+            <thead>
+              <tr class="bg-white border-b border-line">
+                <th class="py-4 px-4 text-left text-[12px] font-semibold uppercase tracking-wider text-ink-muted w-[26%]"></th>
+                <th class="py-4 px-4 text-center text-[13px] font-bold uppercase tracking-wide text-ink w-[25%]">${escapeHtml(lbl1)}</th>
+                <th class="py-4 px-4 text-center text-[13px] font-bold uppercase tracking-wide text-ink w-[25%]">${escapeHtml(lbl2)}</th>
+                <th class="py-4 px-4 text-center text-[13px] font-bold uppercase tracking-wide text-ink w-[24%]">Selisih</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-line">
+                <td class="py-5 px-4 text-[12px] font-semibold uppercase tracking-wider text-ink-muted text-center">Total</td>
+                <td class="py-5 px-4 text-[15px] font-medium text-ink text-center tabular-nums whitespace-nowrap">${p1HigherTotal ? upArrow : ''}${formatRupiahSpaced(s1.totalValue)}</td>
+                <td class="py-5 px-4 text-[15px] font-medium text-ink text-center tabular-nums whitespace-nowrap">${p2HigherTotal ? upArrow : ''}${formatRupiahSpaced(s2.totalValue)}</td>
+                <td class="py-5 px-4 text-[15px] font-medium text-ink text-center tabular-nums whitespace-nowrap">${diffTotal === 0 ? 'Rp 0' : formatRupiahSpaced(diffTotal)}</td>
+              </tr>
+              <tr class="border-b border-line">
+                <td class="py-5 px-4 text-[12px] font-semibold uppercase tracking-wider text-ink-muted text-center">Jumlah Hari</td>
+                <td class="py-5 px-4 text-[15px] font-medium text-ink text-center tabular-nums">${s1.totalDays}</td>
+                <td class="py-5 px-4 text-[15px] font-medium text-ink text-center tabular-nums">${s2.totalDays}</td>
+                <td class="py-5 px-4 text-[15px] font-medium text-ink text-center tabular-nums">${diffDays}</td>
+              </tr>
+              <tr class="bg-success-bg">
+                <td class="py-5 px-4 text-[12px] font-bold uppercase tracking-wider text-ink text-center">Rata-rata per Hari</td>
+                <td class="py-5 px-4 text-[15px] font-bold text-ink text-center tabular-nums whitespace-nowrap">${p1HigherAvg ? upArrow : ''}${formatRupiahSpaced(s1.avgPerDay)}</td>
+                <td class="py-5 px-4 text-[15px] font-bold text-ink text-center tabular-nums whitespace-nowrap">${p2HigherAvg ? upArrow : ''}${formatRupiahSpaced(s2.avgPerDay)}</td>
+                <td class="py-5 px-4 text-[15px] font-bold text-ink text-center tabular-nums whitespace-nowrap">${diffAvg === 0 ? 'Rp 0' : formatRupiahSpaced(diffAvg)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>`
+      : '';
+
     mainEl.innerHTML = `
       <section class="space-y-4">
         <div class="flex items-center justify-between gap-3">
           <button
             type="button"
             id="btn-ow02-back-main"
-            class="min-h-[44px] px-2 -ml-2 rounded-[8px] text-[14px] font-semibold text-primary hover:bg-primary/5 inline-flex items-center gap-1.5 transition-colors"
+            class="min-h-[44px] px-2 -ml-2 rounded-[8px] text-[13px] font-bold uppercase tracking-wide text-ink-muted hover:text-ink hover:bg-white inline-flex items-center gap-1.5 transition-colors"
           >
-            <i data-lucide="chevron-left" class="w-4 h-4" stroke-width="1.5"></i>
+            <i data-lucide="arrow-left" class="w-4 h-4" stroke-width="1.75"></i>
             <span>Kembali ke Laporan</span>
-          </button>
-
-          <button
-            type="button"
-            id="btn-ow02-edit-compare"
-            class="min-h-[44px] px-4 rounded-[8px] border border-primary bg-white text-primary hover:bg-primary/5 text-[14px] font-semibold inline-flex items-center gap-1.5 transition-colors"
-          >
-            <i data-lucide="sliders-horizontal" class="w-4 h-4" stroke-width="1.5"></i>
-            <span>Ubah Periode</span>
           </button>
         </div>
 
         <div class="bg-white border border-line rounded-[12px] px-5 py-4">
-          <h1 class="text-[24px] font-bold text-ink tracking-tight">Hasil Perbandingan</h1>
+          <h1 class="text-[22px] font-bold uppercase tracking-wide text-ink">Hasil Perbandingan</h1>
         </div>
 
         <!-- Two Header Cards Sejajar (both strictly #1F2421) -->
         <div class="grid grid-cols-2 gap-4">
-          <div class="bg-white border border-line rounded-[12px] p-4 space-y-2">
-            <div class="flex items-center justify-between pb-2 border-b border-line gap-2">
-              <span class="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-ink-muted">
-                <span class="w-5 h-[2.5px] bg-primary rounded-full inline-block shrink-0"></span>
-                Periode 1
-              </span>
-              <span class="text-[12px] text-ink-muted whitespace-nowrap">Garis solid</span>
+          <div class="bg-white border border-line rounded-[12px] p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-6 h-[2.5px] bg-primary rounded-full inline-block shrink-0"></span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Periode 1</div>
+                <div class="text-[16px] font-bold uppercase text-ink leading-snug truncate">${escapeHtml(lbl1)}</div>
+              </div>
             </div>
-            <div class="text-[18px] font-semibold text-ink leading-snug">${escapeHtml(lbl1)}</div>
+            <span class="text-[11px] font-medium uppercase tracking-wide text-ink-muted whitespace-nowrap shrink-0">Garis solid</span>
           </div>
 
-          <div class="bg-white border border-line rounded-[12px] p-4 space-y-2">
-            <div class="flex items-center justify-between pb-2 border-b border-line gap-2">
-              <span class="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-ink-muted">
-                <span class="w-5 border-t-[2.5px] border-dashed border-accent inline-block shrink-0"></span>
-                Periode 2
-              </span>
-              <span class="text-[12px] text-ink-muted whitespace-nowrap">Garis putus-putus</span>
+          <div class="bg-white border border-line rounded-[12px] p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-6 border-t-[2.5px] border-dashed border-accent inline-block shrink-0"></span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Periode 2</div>
+                <div class="text-[16px] font-bold uppercase text-ink leading-snug truncate">${escapeHtml(lbl2)}</div>
+              </div>
             </div>
-            <div class="text-[18px] font-semibold text-ink leading-snug">${escapeHtml(lbl2)}</div>
+            <span class="text-[11px] font-medium uppercase tracking-wide text-ink-muted whitespace-nowrap shrink-0">Garis putus-putus</span>
           </div>
         </div>
 
         <div class="bg-white border border-line rounded-[12px] p-4 space-y-3">
           <div class="flex items-center justify-between gap-3 pb-3 border-b border-line flex-wrap">
-            <h2 class="text-[18px] font-semibold text-ink">Grafik Keuntungan</h2>
+            <h2 class="text-[16px] font-bold uppercase tracking-wide text-ink">Grafik 2 Keuntungan</h2>
             <div class="flex items-center gap-4 text-[12px] font-medium text-ink-muted flex-wrap">
               <span class="inline-flex items-center gap-2">
                 <span class="w-6 h-[2.5px] bg-primary inline-block rounded-full"></span>
@@ -5243,14 +5386,14 @@
           </div>
 
           <div class="pt-3 border-t border-line text-[14px] font-semibold text-ink">
-            ${escapeHtml(summarySentence)}
+            ${escapeHtml(isDiffDays ? shortNote : summarySentence)}
           </div>
         </div>
 
         ${
-          infoNotes.length > 0
+          runningNotes.length > 0
             ? `<div class="bg-info-bg border border-line rounded-[12px] px-4 py-3 space-y-1.5">
-                 ${infoNotes
+                 ${runningNotes
                    .map(
                      (note) => `
                        <div class="flex items-start gap-2 text-[13px] text-info font-medium">
@@ -5263,6 +5406,8 @@
                </div>`
             : ''
         }
+
+        ${summaryTableHtml}
       </section>
     `;
 
@@ -5282,21 +5427,23 @@
 
   function renderOW03Main() {
     const o = state.ow03;
-    const hasSelection = Boolean(o.timeline && o.period);
+    const hasTimeline = Boolean(o.timeline);
+    const hasPeriod = Boolean(o.timeline && o.period);
     const menus = getActiveMenus();
-    const selectedMenu = hasSelection ? menus.find((m) => m.id === o.selectedMenuId) || null : null;
+    const selectedMenu = hasPeriod ? menus.find((m) => m.id === o.selectedMenuId) || null : null;
     if (o.selectedMenuId && !menus.some((m) => m.id === o.selectedMenuId)) {
       o.selectedMenuId = '';
     }
 
-    let periodSectionHtml = '';
-    let contentHtml = '';
-
-    if (hasSelection) {
-      periodSectionHtml = `
+    const periodSectionHtml = hasTimeline
+      ? `
           <div class="pt-3 border-t border-line">
             ${renderMainTimelinePeriodControls('ow03', o.timeline, o.period)}
-          </div>`;
+          </div>`
+      : '';
+    let contentHtml = '';
+
+    if (hasPeriod) {
 
       const bounds = getPeriodDateBounds(o.period);
       const rankings = menus.map((m) => {
@@ -5476,17 +5623,26 @@
     const lbl1 = formatPeriodLabel(p1);
     const lbl2 = formatPeriodLabel(p2);
 
-    const infoNotes = [];
-    if (s1.totalDays !== s2.totalDays) {
-      infoNotes.push('Jumlah hari tiap periode berbeda. Perbandingan memakai rata-rata per hari.');
+    const isDiffDays = s1.totalDays !== s2.totalDays;
+    let shortNote = '';
+    if (isDiffDays) {
+      const shorterLbl = s1.totalDays < s2.totalDays ? lbl1 : lbl2;
+      const shorterDays = Math.min(s1.totalDays, s2.totalDays);
+      shortNote = `${shorterLbl} hanya ${shorterDays} hari. Perbandingan memakai rata-rata per hari.`;
     }
     const r1 = getPeriodRunningNote(p1);
     const r2 = getPeriodRunningNote(p2);
-    if (r1) infoNotes.push(r1);
-    if (r2 && r2 !== r1) infoNotes.push(r2);
+    const runningNotes = [];
+    if (r1) runningNotes.push(r1);
+    if (r2 && r2 !== r1) runningNotes.push(r2);
 
     const diffQty = Math.abs(s1.totalValue - s2.totalValue);
+    const diffDays = Math.abs(s1.totalDays - s2.totalDays);
+    const diffAvg = Math.abs(s1.avgPerDay - s2.avgPerDay);
     const m1Higher = s1.totalValue > s2.totalValue;
+    const m2Higher = s2.totalValue > s1.totalValue;
+    const m1HigherAvg = s1.avgPerDay > s2.avgPerDay;
+    const m2HigherAvg = s2.avgPerDay > s1.avgPerDay;
     const isSameMenu = m1.id === m2.id;
     const legend1 = isSameMenu ? `${m1.nama} (${lbl1})` : m1.nama;
     const legend2 = isSameMenu ? `${m2.nama} (${lbl2})` : m2.nama;
@@ -5502,30 +5658,65 @@
           }`;
     }
 
+    const upArrow = `<i data-lucide="arrow-up" class="w-4 h-4 text-ink inline-block mr-1 align-text-bottom shrink-0" stroke-width="2"></i>`;
+
+    const summaryTableHtml = isDiffDays
+      ? `
+        <div class="bg-white border border-line rounded-[12px] overflow-x-auto">
+          <table class="w-full border-collapse">
+            <thead>
+              <tr class="bg-white border-b border-line">
+                <th class="py-4 px-4 text-left text-[12px] font-semibold uppercase tracking-wider text-ink-muted w-[26%]"></th>
+                <th class="py-4 px-4 text-center text-[12px] font-bold uppercase tracking-wide text-ink w-[25%]">
+                  <div>${escapeHtml(m1.nama)}</div>
+                  <div class="text-[11px] font-medium text-ink-muted normal-case mt-0.5">${escapeHtml(lbl1)}</div>
+                </th>
+                <th class="py-4 px-4 text-center text-[12px] font-bold uppercase tracking-wide text-ink w-[25%]">
+                  <div>${escapeHtml(m2.nama)}</div>
+                  <div class="text-[11px] font-medium text-ink-muted normal-case mt-0.5">${escapeHtml(lbl2)}</div>
+                </th>
+                <th class="py-4 px-4 text-center text-[13px] font-bold uppercase tracking-wide text-ink w-[24%]">Selisih</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-line">
+                <td class="py-5 px-4 text-[12px] font-semibold uppercase tracking-wider text-ink-muted text-center">Total Terjual</td>
+                <td class="py-5 px-4 text-[15px] font-medium text-ink text-center tabular-nums whitespace-nowrap">${m1Higher ? upArrow : ''}${s1.totalValue.toLocaleString('id-ID')} porsi</td>
+                <td class="py-5 px-4 text-[15px] font-medium text-ink text-center tabular-nums whitespace-nowrap">${m2Higher ? upArrow : ''}${s2.totalValue.toLocaleString('id-ID')} porsi</td>
+                <td class="py-5 px-4 text-[15px] font-medium text-ink text-center tabular-nums whitespace-nowrap">${diffQty.toLocaleString('id-ID')} porsi</td>
+              </tr>
+              <tr class="border-b border-line">
+                <td class="py-5 px-4 text-[12px] font-semibold uppercase tracking-wider text-ink-muted text-center">Jumlah Hari</td>
+                <td class="py-5 px-4 text-[15px] font-medium text-ink text-center tabular-nums">${s1.totalDays}</td>
+                <td class="py-5 px-4 text-[15px] font-medium text-ink text-center tabular-nums">${s2.totalDays}</td>
+                <td class="py-5 px-4 text-[15px] font-medium text-ink text-center tabular-nums">${diffDays}</td>
+              </tr>
+              <tr class="bg-success-bg">
+                <td class="py-5 px-4 text-[12px] font-bold uppercase tracking-wider text-ink text-center">Rata-rata per Hari</td>
+                <td class="py-5 px-4 text-[15px] font-bold text-ink text-center tabular-nums whitespace-nowrap">${m1HigherAvg ? upArrow : ''}${formatDecimalID(s1.avgPerDay, 1)} porsi</td>
+                <td class="py-5 px-4 text-[15px] font-bold text-ink text-center tabular-nums whitespace-nowrap">${m2HigherAvg ? upArrow : ''}${formatDecimalID(s2.avgPerDay, 1)} porsi</td>
+                <td class="py-5 px-4 text-[15px] font-bold text-ink text-center tabular-nums whitespace-nowrap">${formatDecimalID(diffAvg, 1)} porsi</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>`
+      : '';
+
     mainEl.innerHTML = `
       <section class="space-y-4">
         <div class="flex items-center justify-between gap-3">
           <button
             type="button"
             id="btn-ow03-back-main"
-            class="min-h-[44px] px-2 -ml-2 rounded-[8px] text-[14px] font-semibold text-primary hover:bg-primary/5 inline-flex items-center gap-1.5 transition-colors"
+            class="min-h-[44px] px-2 -ml-2 rounded-[8px] text-[13px] font-bold uppercase tracking-wide text-ink-muted hover:text-ink hover:bg-white inline-flex items-center gap-1.5 transition-colors"
           >
-            <i data-lucide="chevron-left" class="w-4 h-4" stroke-width="1.5"></i>
+            <i data-lucide="arrow-left" class="w-4 h-4" stroke-width="1.75"></i>
             <span>Kembali ke Laporan</span>
-          </button>
-
-          <button
-            type="button"
-            id="btn-ow03-edit-compare"
-            class="min-h-[44px] px-4 rounded-[8px] border border-primary bg-white text-primary hover:bg-primary/5 text-[14px] font-semibold inline-flex items-center gap-1.5 transition-colors"
-          >
-            <i data-lucide="sliders-horizontal" class="w-4 h-4" stroke-width="1.5"></i>
-            <span>Ubah Menu</span>
           </button>
         </div>
 
         <div class="bg-white border border-line rounded-[12px] px-5 py-4">
-          <h1 class="text-[24px] font-bold text-ink tracking-tight">Hasil Perbandingan</h1>
+          <h1 class="text-[22px] font-bold uppercase tracking-wide text-ink">Hasil Perbandingan</h1>
         </div>
 
         <!-- Two Header Cards Sejajar (menu name & period strictly #1F2421 on both) -->
@@ -5567,7 +5758,7 @@
 
         <div class="bg-white border border-line rounded-[12px] p-4 space-y-3">
           <div class="flex items-center justify-between gap-3 pb-3 border-b border-line flex-wrap">
-            <h2 class="text-[18px] font-semibold text-ink">Grafik Penjualan</h2>
+            <h2 class="text-[16px] font-bold uppercase tracking-wide text-ink">Grafik 2 Menu</h2>
             <div class="flex items-center gap-4 text-[12px] font-medium text-ink-muted flex-wrap">
               <span class="inline-flex items-center gap-2">
                 <span class="w-6 h-[2.5px] bg-primary inline-block rounded-full"></span>
@@ -5585,14 +5776,14 @@
           </div>
 
           <div class="pt-3 border-t border-line text-[14px] font-semibold text-ink">
-            ${escapeHtml(sentence)}
+            ${escapeHtml(isDiffDays ? shortNote : sentence)}
           </div>
         </div>
 
         ${
-          infoNotes.length > 0
+          runningNotes.length > 0
             ? `<div class="bg-info-bg border border-line rounded-[12px] px-4 py-3 space-y-1.5">
-                 ${infoNotes
+                 ${runningNotes
                    .map(
                      (note) => `
                        <div class="flex items-start gap-2 text-[13px] text-info font-medium">
@@ -5605,6 +5796,8 @@
                </div>`
             : ''
         }
+
+        ${summaryTableHtml}
       </section>
     `;
 
@@ -6244,7 +6437,9 @@
       const next = ow02TimelineBtn.dataset.ow02Timeline;
       state.popover = null;
       state.ow02.timeline = next;
-      state.ow02.period = getDefaultPeriod(next);
+      state.ow02.period = null;
+      state.ow02.draftMonth = '';
+      state.ow02.draftYear = '';
       render();
       return;
     }
@@ -6273,7 +6468,10 @@
       const next = ow03TimelineBtn.dataset.ow03Timeline;
       state.popover = null;
       state.ow03.timeline = next;
-      state.ow03.period = getDefaultPeriod(next);
+      state.ow03.period = null;
+      state.ow03.draftMonth = '';
+      state.ow03.draftYear = '';
+      state.ow03.selectedMenuId = '';
       render();
       return;
     }
@@ -6308,8 +6506,13 @@
     const mainMonthScope = e.target.dataset && e.target.dataset.mainMonth;
     if (mainMonthScope) {
       const mod = state[mainMonthScope];
-      const yr = mod.period ? mod.period.year : getToday().getFullYear();
-      mod.period = { type: 'bulanan', year: yr, month: Number(e.target.value) };
+      const raw = e.target.value;
+      mod.draftMonth = raw === '' ? '' : Number(raw);
+      if (mod.draftMonth !== '' && mod.draftYear !== '') {
+        mod.period = { type: 'bulanan', year: mod.draftYear, month: mod.draftMonth };
+      } else {
+        mod.period = null;
+      }
       render();
       return;
     }
@@ -6317,16 +6520,21 @@
     const mainYearScope = e.target.dataset && e.target.dataset.mainYear;
     if (mainYearScope) {
       const mod = state[mainYearScope];
-      const newYr = Number(e.target.value);
+      const raw = e.target.value;
+      const newYr = raw === '' ? '' : Number(raw);
       const today = getToday();
+      mod.draftYear = newYr;
       if (mod.timeline === 'bulanan') {
-        let m = mod.period ? mod.period.month : today.getMonth();
-        if (newYr === today.getFullYear() && m > today.getMonth()) {
-          m = today.getMonth();
+        if (newYr !== '' && newYr === today.getFullYear() && mod.draftMonth !== '' && mod.draftMonth > today.getMonth()) {
+          mod.draftMonth = '';
         }
-        mod.period = { type: 'bulanan', year: newYr, month: m };
+        if (mod.draftMonth !== '' && mod.draftYear !== '') {
+          mod.period = { type: 'bulanan', year: mod.draftYear, month: mod.draftMonth };
+        } else {
+          mod.period = null;
+        }
       } else {
-        mod.period = { type: 'tahunan', year: newYr };
+        mod.period = newYr !== '' ? { type: 'tahunan', year: newYr } : null;
       }
       render();
       return;
