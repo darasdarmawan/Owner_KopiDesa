@@ -1,6 +1,6 @@
 /* ==========================================================================
    Kopi Desa — Manajemen Menu (Owner 01)
-   Interactive Frontend Prototype (Tablet Portrait 768 x 1024)
+   Interactive Frontend Prototype (iPad Gen 11 Portrait 820 x 1180)
    Data persisted in localStorage with one key per entity.
    ========================================================================== */
 
@@ -19,6 +19,9 @@
     transaksi: 'kd_transaksi',
   };
 
+  const SEED_VERSION_KEY = 'kd_seed_version';
+  const SEED_VERSION = 'taxonomy-v1';
+
   const SEED_KATEGORI = [
     { id: 'kat-lauk', nama: 'Lauk', jenis: 'Prasmanan' },
     { id: 'kat-sayur', nama: 'Sayur dan Pelengkap', jenis: 'Prasmanan' },
@@ -28,6 +31,11 @@
   ];
 
   const SEED_SUBKATEGORI = [
+    { id: 'sub-indo', nama: 'Makanan Indonesia', kategoriId: 'kat-makanan-utama' },
+    { id: 'sub-barat', nama: 'Makanan Barat', kategoriId: 'kat-makanan-utama' },
+    { id: 'sub-jepang', nama: 'Makanan Jepang', kategoriId: 'kat-makanan-utama' },
+    { id: 'sub-cemilan', nama: 'Cemilan', kategoriId: 'kat-makanan-ringan' },
+    { id: 'sub-pembuka', nama: 'Makanan Pembuka', kategoriId: 'kat-makanan-ringan' },
     { id: 'sub-espresso', nama: 'Espresso Based', kategoriId: 'kat-minuman' },
     { id: 'sub-milk', nama: 'Milk Based', kategoriId: 'kat-minuman' },
     { id: 'sub-manual', nama: 'Manual Brew', kategoriId: 'kat-minuman' },
@@ -39,16 +47,7 @@
   ];
 
   const SEED_MENU = [
-    {
-      id: 'menu-1',
-      nama: 'Gudeg Jogja',
-      jenis: 'Prasmanan',
-      kategoriId: 'kat-lauk',
-      subKategoriId: null,
-      harga: 18000,
-      deskripsi: '',
-      predikatId: null,
-    },
+    // Prasmanan — Lauk
     {
       id: 'menu-2',
       nama: 'Opor Ayam',
@@ -80,6 +79,402 @@
       predikatId: null,
     },
     {
+      id: 'menu-1',
+      nama: 'Gudeg Jogja',
+      jenis: 'Prasmanan',
+      kategoriId: 'kat-lauk',
+      subKategoriId: null,
+      harga: 18000,
+      deskripsi: '',
+      predikatId: null,
+    },
+
+    // Prasmanan — Sayur dan Pelengkap
+    {
+      id: 'menu-7',
+      nama: 'Sambel Krecek',
+      jenis: 'Prasmanan',
+      kategoriId: 'kat-sayur',
+      subKategoriId: null,
+      harga: 15000,
+      deskripsi: '',
+      predikatId: 'pred-bestseller',
+    },
+    {
+      id: 'menu-8',
+      nama: 'Oseng Tempe Cabe Hijau',
+      jenis: 'Prasmanan',
+      kategoriId: 'kat-sayur',
+      subKategoriId: null,
+      harga: 12000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-9',
+      nama: 'Sayur Asem',
+      jenis: 'Prasmanan',
+      kategoriId: 'kat-sayur',
+      subKategoriId: null,
+      harga: 12000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-10',
+      nama: 'Aneka Lalapan dan Sambal',
+      jenis: 'Prasmanan',
+      kategoriId: 'kat-sayur',
+      subKategoriId: null,
+      harga: 10000,
+      deskripsi: '',
+      predikatId: null,
+    },
+
+    // Non Prasmanan — Makanan Utama — Makanan Indonesia
+    {
+      id: 'menu-11',
+      nama: 'Nasi Goreng Jawa',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-indo',
+      harga: 25000,
+      deskripsi: '',
+      predikatId: 'pred-bestseller',
+    },
+    {
+      id: 'menu-12',
+      nama: 'Soto Ayam Kampung',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-indo',
+      harga: 22000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-13',
+      nama: 'Gudeg Jogja Komplit',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-indo',
+      harga: 28000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-14',
+      nama: 'Ayam Penyet Sambal Ijo',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-indo',
+      harga: 24000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-15',
+      nama: 'Ikan Bakar Jimbaran',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-indo',
+      harga: 35000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-16',
+      nama: 'Sate Ayam / Sate Sapi',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-indo',
+      harga: 30000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-17',
+      nama: 'Rawon Daging',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-indo',
+      harga: 32000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-18',
+      nama: 'Tongseng Kambing',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-indo',
+      harga: 38000,
+      deskripsi: '',
+      predikatId: null,
+    },
+
+    // Non Prasmanan — Makanan Utama — Makanan Barat
+    {
+      id: 'menu-19',
+      nama: 'Spaghetti Aglio Olio',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-barat',
+      harga: 28000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-20',
+      nama: 'Spaghetti Carbonara',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-barat',
+      harga: 32000,
+      deskripsi: '',
+      predikatId: 'pred-bestseller',
+    },
+    {
+      id: 'menu-21',
+      nama: 'Chicken Steak with Mushroom Sauce',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-barat',
+      harga: 36000,
+      deskripsi: '',
+      predikatId: 'pred-bestseller',
+    },
+    {
+      id: 'menu-22',
+      nama: 'Beef Steak Blackpepper',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-barat',
+      harga: 48000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-23',
+      nama: 'Fish & Chips',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-barat',
+      harga: 34000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-24',
+      nama: 'Classic Beef Burger',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-barat',
+      harga: 32000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-25',
+      nama: 'Chicken Sandwich with Fries',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-barat',
+      harga: 28000,
+      deskripsi: '',
+      predikatId: null,
+    },
+
+    // Non Prasmanan — Makanan Utama — Makanan Jepang
+    {
+      id: 'menu-26',
+      nama: 'Chicken Katsu with Rice',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-jepang',
+      harga: 28000,
+      deskripsi: '',
+      predikatId: 'pred-bestseller',
+    },
+    {
+      id: 'menu-27',
+      nama: 'Beef Teriyaki Donburi',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-jepang',
+      harga: 34000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-28',
+      nama: 'Salmon Teriyaki',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-jepang',
+      harga: 42000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-29',
+      nama: 'Ramen Ayam Pedas',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-jepang',
+      harga: 30000,
+      deskripsi: '',
+      predikatId: 'pred-bestseller',
+    },
+    {
+      id: 'menu-30',
+      nama: 'Sushi Roll (Tuna / Salmon / Veggie)',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-utama',
+      subKategoriId: 'sub-jepang',
+      harga: 28000,
+      deskripsi: '',
+      predikatId: null,
+    },
+
+    // Non Prasmanan — Makanan Ringan — Cemilan
+    {
+      id: 'menu-31',
+      nama: 'Cireng',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-ringan',
+      subKategoriId: 'sub-cemilan',
+      harga: 14000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-32',
+      nama: 'Risol Ayam',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-ringan',
+      subKategoriId: 'sub-cemilan',
+      harga: 15000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-33',
+      nama: 'Kentang Goreng',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-ringan',
+      subKategoriId: 'sub-cemilan',
+      harga: 16000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-34',
+      nama: 'Bola Ubi',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-ringan',
+      subKategoriId: 'sub-cemilan',
+      harga: 15000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-35',
+      nama: 'Mendoan',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-ringan',
+      subKategoriId: 'sub-cemilan',
+      harga: 14000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-36',
+      nama: 'Takoyaki',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-ringan',
+      subKategoriId: 'sub-cemilan',
+      harga: 20000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-37',
+      nama: 'Tempura Udang',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-ringan',
+      subKategoriId: 'sub-cemilan',
+      harga: 24000,
+      deskripsi: '',
+      predikatId: null,
+    },
+
+    // Non Prasmanan — Makanan Ringan — Makanan Pembuka
+    {
+      id: 'menu-38',
+      nama: 'Caesar Salad',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-ringan',
+      subKategoriId: 'sub-pembuka',
+      harga: 24000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-39',
+      nama: 'Miso Soup',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-makanan-ringan',
+      subKategoriId: 'sub-pembuka',
+      harga: 16000,
+      deskripsi: '',
+      predikatId: null,
+    },
+
+    // Non Prasmanan — Minuman — Espresso Based
+    {
+      id: 'menu-40',
+      nama: 'Espresso Single / Double',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-minuman',
+      subKategoriId: 'sub-espresso',
+      harga: 14000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-41',
+      nama: 'Cappuccino',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-minuman',
+      subKategoriId: 'sub-espresso',
+      harga: 20000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-42',
+      nama: 'Caffe Latte',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-minuman',
+      subKategoriId: 'sub-espresso',
+      harga: 20000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-43',
+      nama: 'Americano',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-minuman',
+      subKategoriId: 'sub-espresso',
+      harga: 16000,
+      deskripsi: '',
+      predikatId: null,
+    },
+
+    // Non Prasmanan — Minuman — Milk Based
+    {
       id: 'menu-5',
       nama: 'Es Kopi Desa',
       jenis: 'Non Prasmanan',
@@ -98,6 +493,28 @@
       harga: 17000,
       deskripsi: 'Kopi susu klasik dengan gula aren organik pilihan.',
       predikatId: 'pred-bestseller',
+    },
+
+    // Non Prasmanan — Minuman — Manual Brew
+    {
+      id: 'menu-44',
+      nama: 'Kopi Tubruk Jawa',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-minuman',
+      subKategoriId: 'sub-manual',
+      harga: 14000,
+      deskripsi: '',
+      predikatId: null,
+    },
+    {
+      id: 'menu-45',
+      nama: 'Kopi Vietnam Drip',
+      jenis: 'Non Prasmanan',
+      kategoriId: 'kat-minuman',
+      subKategoriId: 'sub-manual',
+      harga: 18000,
+      deskripsi: '',
+      predikatId: null,
     },
   ];
 
@@ -151,8 +568,34 @@
   }
 
   // --------------------------------------------------------------------------
-  // 2. APPLICATION STATE
+  // 2. APPLICATION STATE & TAXONOMY SEED SYNC
   // --------------------------------------------------------------------------
+  function normalizeMenuNameKey(str) {
+    return String(str || '')
+      .toLowerCase()
+      .replace(/\s*\/\s*/g, '/')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function mergeSeedByIdOrName(existingList, seedList) {
+    const result = Array.isArray(existingList) ? existingList.slice() : [];
+    const ids = new Set(result.map((x) => x && x.id).filter(Boolean));
+    const names = new Set(result.map((x) => normalizeMenuNameKey(x && x.nama)));
+    let changed = false;
+
+    seedList.forEach((item) => {
+      const nKey = normalizeMenuNameKey(item.nama);
+      if (!ids.has(item.id) && !names.has(nKey)) {
+        result.push(JSON.parse(JSON.stringify(item)));
+        ids.add(item.id);
+        names.add(nKey);
+        changed = true;
+      }
+    });
+    return { result, changed };
+  }
+
   const db = {
     kategori: loadJson(STORAGE_KEYS.kategori, SEED_KATEGORI),
     subkategori: loadJson(STORAGE_KEYS.subkategori, SEED_SUBKATEGORI),
@@ -160,6 +603,31 @@
     menu: loadJson(STORAGE_KEYS.menu, SEED_MENU),
     pajak: loadPajak(),
   };
+
+  let didUpgradeSeed = false;
+  try {
+    if (localStorage.getItem(SEED_VERSION_KEY) !== SEED_VERSION) {
+      const mk = mergeSeedByIdOrName(db.kategori, SEED_KATEGORI);
+      const ms = mergeSeedByIdOrName(db.subkategori, SEED_SUBKATEGORI);
+      const mp = mergeSeedByIdOrName(db.predikat, SEED_PREDIKAT);
+      const mm = mergeSeedByIdOrName(db.menu, SEED_MENU);
+
+      db.kategori = mk.result;
+      db.subkategori = ms.result;
+      db.predikat = mp.result;
+      db.menu = mm.result;
+
+      if (mk.changed) saveKey(STORAGE_KEYS.kategori, db.kategori);
+      if (ms.changed) saveKey(STORAGE_KEYS.subkategori, db.subkategori);
+      if (mp.changed) saveKey(STORAGE_KEYS.predikat, db.predikat);
+      if (mm.changed) saveKey(STORAGE_KEYS.menu, db.menu);
+
+      didUpgradeSeed = mm.changed;
+      localStorage.setItem(SEED_VERSION_KEY, SEED_VERSION);
+    }
+  } catch {
+    // Ignore storage access errors
+  }
 
   const state = {
     // Top-level module navigation: 'menu' (OW01) | 'laporan' (OW02 & OW03)
@@ -2938,14 +3406,14 @@
 
   function getMenuBaseVolume(menu, idx) {
     const name = (menu.nama || '').toLowerCase();
-    if (name.includes('es kopi desa')) return 44;
-    if (name.includes('gula aren')) return 35;
-    if (name.includes('kalasan')) return 28;
-    if (name.includes('opor')) return 22;
-    if (name.includes('gudeg')) return 18;
-    if (name.includes('nila')) return 11;
     const rng = hashSeed(menu.id || `m-${idx}`);
-    return 14 + Math.round(rng() * 18);
+    if (menu.predikatId === 'pred-signature' || name.includes('es kopi desa')) {
+      return 22;
+    }
+    if (menu.predikatId === 'pred-bestseller') {
+      return 11 + Math.round(rng() * 5);
+    }
+    return 2 + Math.round(rng() * 6);
   }
 
   function generateSeedTransactions(menus) {
@@ -2982,22 +3450,28 @@
 
   function loadTransaksi() {
     const menus = getActiveMenus();
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.transaksi);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          // Ensure normalized fields
-          return parsed.map((t) => ({
-            tanggal: t.tanggal,
-            menuId: t.menuId || t.idMenu || t.id_menu,
-            qty: Number(t.qty) || 0,
-            total: Number(t.total) || 0,
-          }));
+    if (!didUpgradeSeed) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.transaksi);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const normalized = parsed.map((t) => ({
+              tanggal: t.tanggal,
+              menuId: t.menuId || t.idMenu || t.id_menu,
+              qty: Number(t.qty) || 0,
+              total: Number(t.total) || 0,
+            }));
+            const seenMenuIds = new Set(normalized.map((t) => t.menuId));
+            const hasAllMenus = menus.every((m) => seenMenuIds.has(m.id));
+            if (hasAllMenus) {
+              return normalized;
+            }
+          }
         }
+      } catch {
+        // fall through to seed
       }
-    } catch {
-      // fall through to seed
     }
     const generated = generateSeedTransactions(menus);
     try {

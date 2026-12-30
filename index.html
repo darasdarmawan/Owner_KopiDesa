@@ -68,7 +68,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 820px) {
       html, body {
         background-color: #F8F7F4;
       }
@@ -76,13 +76,14 @@
 
     .app-shell {
       width: 100%;
-      max-width: 768px;
+      max-width: 820px;
       min-height: 100vh;
       background-color: #F8F7F4;
     }
 
-    @media (min-width: 769px) {
+    @media (min-width: 821px) {
       .app-shell {
+        min-height: 1180px;
         box-shadow: 0 0 0 1px #E2E0D8, 0 12px 32px rgba(31, 36, 33, 0.08);
       }
     }
@@ -160,7 +161,7 @@
   </style>
 </head>
 <body class="flex justify-center">
-  <!-- Tablet Portrait Container (768 x 1024, single column) -->
+  <!-- Tablet Portrait Container (iPad Gen 11: 820 x 1180, single column) -->
   <div id="app-shell" class="app-shell flex flex-col">
     <!-- Top Bar -->
     <header class="sticky top-0 z-30 bg-white border-b border-line">
