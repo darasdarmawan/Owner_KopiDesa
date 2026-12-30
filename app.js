@@ -631,7 +631,7 @@
 
   const state = {
     // Top-level module navigation: 'menu' (OW01) | 'laporan' (OW02 & OW03)
-    mainTab: 'laporan',
+    mainTab: 'menu',
     reportSubtab: 'keuntungan', // 'keuntungan' (OW02) | 'tren' (OW03)
 
     subtab: 'menu', // 'menu' | 'kategori' | 'pajak'
@@ -667,8 +667,8 @@
     // OW02: Laporan Keuntungan & Perbandingan Periode
     ow02: {
       view: 'main', // 'main' | 'compare-result'
-      timeline: 'bulanan', // 'mingguan' | 'bulanan' | 'tahunan' | 'kustom'
-      period: null, // initialized during bootstrap
+      timeline: '', // '' | 'mingguan' | 'bulanan' | 'tahunan' | 'kustom'
+      period: null, // populated after user selects a timeline
       compareP1: null,
       compareP2: null,
       compareDraft: null, // modal draft while BANDINGKAN 2 PERIODE is open
@@ -677,8 +677,8 @@
     // OW03: Laporan Tren Menu & Perbandingan 2 Menu
     ow03: {
       view: 'main', // 'main' | 'compare-result'
-      timeline: 'mingguan', // 'mingguan' | 'bulanan' | 'tahunan' | 'kustom'
-      period: null, // initialized during bootstrap
+      timeline: '', // '' | 'mingguan' | 'bulanan' | 'tahunan' | 'kustom'
+      period: null, // populated after user selects a timeline
       selectedMenuId: '',
       compareMenu1: '',
       compareMenu2: '',
@@ -5033,9 +5033,6 @@
   }
 
   function renderOW02() {
-    if (!state.ow02.period) {
-      state.ow02.period = getDefaultPeriod(state.ow02.timeline);
-    }
     if (state.ow02.view === 'compare-result') {
       renderOW02CompareResult();
     } else {
@@ -5045,13 +5042,43 @@
 
   function renderOW02Main() {
     const o = state.ow02;
-    const series = buildSeries(o.period, 'profit');
+    const hasSelection = Boolean(o.timeline && o.period);
+    const series = hasSelection ? buildSeries(o.period, 'profit') : null;
     const chartTitle =
-      o.timeline === 'bulanan'
-        ? 'Grafik Keuntungan'
-        : o.timeline === 'kustom'
-          ? 'Grafik Keuntungan (Rentang Dipilih)'
-          : 'Grafik Keuntungan';
+      o.timeline === 'kustom'
+        ? 'Grafik Keuntungan (Rentang Dipilih)'
+        : 'Grafik Keuntungan';
+
+    const periodSectionHtml = hasSelection
+      ? `
+          <div class="pt-3 border-t border-line">
+            ${renderMainTimelinePeriodControls('ow02', o.timeline, o.period)}
+          </div>`
+      : '';
+
+    const chartCardHtml = hasSelection
+      ? `
+        <!-- Chart Card -->
+        <div class="bg-white border border-line rounded-[12px] p-4">
+          <div class="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-line flex-wrap">
+            <div>
+              <h2 class="text-[18px] font-semibold text-ink">${escapeHtml(chartTitle)}</h2>
+              <p class="text-[12px] text-ink-muted mt-0.5">${escapeHtml(formatPeriodLabel(o.period))} · Asumsi margin 40% dari total penjualan</p>
+            </div>
+            <div class="flex items-center gap-2 text-[12px] font-medium text-ink-muted">
+              <span class="inline-flex items-center">
+                <span class="w-5 h-[2.5px] bg-primary inline-block rounded-full"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-primary -ml-3.5 border border-white"></span>
+              </span>
+              <span>Keuntungan Bersih (Rp)</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            ${renderSingleLineSvg(series, { isCurrency: true })}
+          </div>
+        </div>`
+      : '';
 
     mainEl.innerHTML = `
       <section class="space-y-4">
@@ -5103,32 +5130,9 @@
               <span>Bandingkan</span>
             </button>
           </div>
-
-          <div class="pt-3 border-t border-line">
-            ${renderMainTimelinePeriodControls('ow02', o.timeline, o.period)}
-          </div>
+          ${periodSectionHtml}
         </div>
-
-        <!-- Chart Card -->
-        <div class="bg-white border border-line rounded-[12px] p-4">
-          <div class="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-line flex-wrap">
-            <div>
-              <h2 class="text-[18px] font-semibold text-ink">${escapeHtml(chartTitle)}</h2>
-              <p class="text-[12px] text-ink-muted mt-0.5">${escapeHtml(formatPeriodLabel(o.period))} · Asumsi margin 40% dari total penjualan</p>
-            </div>
-            <div class="flex items-center gap-2 text-[12px] font-medium text-ink-muted">
-              <span class="inline-flex items-center">
-                <span class="w-5 h-[2.5px] bg-primary inline-block rounded-full"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-primary -ml-3.5 border border-white"></span>
-              </span>
-              <span>Keuntungan Bersih (Rp)</span>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto">
-            ${renderSingleLineSvg(series, { isCurrency: true })}
-          </div>
-        </div>
+        ${chartCardHtml}
       </section>
     `;
 
@@ -5269,9 +5273,6 @@
   // 17. MODUL OW03 — LAPORAN TREN MENU & PERBANDINGAN 2 MENU
   // ==========================================================================
   function renderOW03() {
-    if (!state.ow03.period) {
-      state.ow03.period = getDefaultPeriod(state.ow03.timeline);
-    }
     if (state.ow03.view === 'compare-result') {
       renderOW03CompareResult();
     } else {
@@ -5281,108 +5282,66 @@
 
   function renderOW03Main() {
     const o = state.ow03;
+    const hasSelection = Boolean(o.timeline && o.period);
     const menus = getActiveMenus();
-    const selectedMenu = menus.find((m) => m.id === o.selectedMenuId) || null;
-    if (o.selectedMenuId && !selectedMenu) {
+    const selectedMenu = hasSelection ? menus.find((m) => m.id === o.selectedMenuId) || null : null;
+    if (o.selectedMenuId && !menus.some((m) => m.id === o.selectedMenuId)) {
       o.selectedMenuId = '';
     }
 
-    const bounds = getPeriodDateBounds(o.period);
-    const rankings = menus.map((m) => {
-      const agg = bounds ? sumMenuRange(m.id, bounds.start, bounds.end) : { qty: 0, total: 0 };
-      return { menu: m, qty: agg.qty, total: agg.total };
-    });
-    const bestSellers = rankings.slice().sort((a, b) => b.qty - a.qty).slice(0, 5);
-    const slowMovers = rankings.slice().sort((a, b) => a.qty - b.qty).slice(0, 5);
+    let periodSectionHtml = '';
+    let contentHtml = '';
 
-    let detailSectionHtml = '';
-    if (!selectedMenu) {
-      detailSectionHtml = `
-        <div class="bg-white border border-line rounded-[12px] py-12 px-6 flex flex-col items-center justify-center text-center">
-          <div class="w-14 h-14 rounded-full bg-cream border border-line flex items-center justify-center text-ink-muted mb-3">
-            <i data-lucide="line-chart" class="w-7 h-7" stroke-width="1.5"></i>
-          </div>
-          <p class="text-[16px] font-semibold text-ink">Pilih menu untuk melihat tren penjualan</p>
-          <p class="text-[13px] text-ink-muted mt-1">Ketuk salah satu menu pada daftar peringkat di atas untuk melihat grafik penjualan.</p>
-        </div>
-      `;
-    } else {
-      const series = buildSeries(o.period, 'qty', selectedMenu.id);
-      detailSectionHtml = `
-        <div class="bg-white border border-line rounded-[12px] p-4">
-          <div class="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-line flex-wrap">
-            <div>
-              <h2 class="text-[18px] font-semibold text-ink">Grafik Penjualan ${escapeHtml(selectedMenu.nama)}</h2>
-              <p class="text-[12px] text-ink-muted mt-0.5">${escapeHtml(formatPeriodLabel(o.period))}</p>
-            </div>
-            <div class="flex items-center gap-2 text-[12px] font-medium text-ink-muted">
-              <span class="inline-flex items-center">
-                <span class="w-5 h-[2.5px] bg-primary inline-block rounded-full"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-primary -ml-3.5 border border-white"></span>
-              </span>
-              <span>Jumlah Terjual (porsi)</span>
-            </div>
-          </div>
-          <div class="overflow-x-auto">
-            ${renderSingleLineSvg(series, { isCurrency: false, unitLabel: 'porsi' })}
-          </div>
-        </div>
-      `;
-    }
-
-    mainEl.innerHTML = `
-      <section class="space-y-4">
-        <div class="flex items-center justify-between gap-3">
-          <h1 class="text-[24px] font-bold text-ink tracking-tight">Tren Menu</h1>
-        </div>
-
-        <!-- Timeline & Period Control Card (matching WireFrame_ow02&3) -->
-        <div class="bg-white border border-line rounded-[12px] p-4 space-y-4">
-          <div class="flex items-center justify-between gap-3 flex-wrap">
-            <div class="flex items-center gap-3 flex-wrap">
-              <span class="text-[12px] font-semibold uppercase tracking-wider text-ink-muted">Timeline</span>
-              <div class="inline-flex flex-wrap p-1 bg-cream border border-line rounded-[8px] gap-1" role="tablist" aria-label="Timeline tren menu">
-                ${[
-                  { id: 'mingguan', label: 'Mingguan' },
-                  { id: 'bulanan', label: 'Bulanan' },
-                  { id: 'tahunan', label: 'Tahunan' },
-                  { id: 'kustom', label: 'Kustom' },
-                ]
-                  .map((t) => {
-                    const active = o.timeline === t.id;
-                    return `
-                      <button
-                        type="button"
-                        role="tab"
-                        aria-selected="${active}"
-                        data-ow03-timeline="${t.id}"
-                        class="min-h-[44px] px-3.5 rounded-[6px] text-[13px] font-semibold whitespace-nowrap transition-colors ${
-                          active ? 'bg-primary text-white' : 'text-ink-muted hover:text-ink'
-                        }"
-                      >
-                        ${t.label}
-                      </button>
-                    `;
-                  })
-                  .join('')}
-              </div>
-            </div>
-
-            <button
-              type="button"
-              id="btn-ow03-open-compare"
-              class="min-h-[44px] px-4 rounded-[8px] border border-primary bg-white text-primary hover:bg-primary/5 text-[14px] font-semibold inline-flex items-center gap-2 whitespace-nowrap transition-colors"
-            >
-              <i data-lucide="git-compare-arrows" class="w-4 h-4" stroke-width="1.5"></i>
-              <span>Bandingkan</span>
-            </button>
-          </div>
-
+    if (hasSelection) {
+      periodSectionHtml = `
           <div class="pt-3 border-t border-line">
             ${renderMainTimelinePeriodControls('ow03', o.timeline, o.period)}
-          </div>
-        </div>
+          </div>`;
 
+      const bounds = getPeriodDateBounds(o.period);
+      const rankings = menus.map((m) => {
+        const agg = bounds ? sumMenuRange(m.id, bounds.start, bounds.end) : { qty: 0, total: 0 };
+        return { menu: m, qty: agg.qty, total: agg.total };
+      });
+      const bestSellers = rankings.slice().sort((a, b) => b.qty - a.qty).slice(0, 5);
+      const slowMovers = rankings.slice().sort((a, b) => a.qty - b.qty).slice(0, 5);
+
+      let detailSectionHtml = '';
+      if (!selectedMenu) {
+        detailSectionHtml = `
+          <div class="bg-white border border-line rounded-[12px] py-12 px-6 flex flex-col items-center justify-center text-center">
+            <div class="w-14 h-14 rounded-full bg-cream border border-line flex items-center justify-center text-ink-muted mb-3">
+              <i data-lucide="line-chart" class="w-7 h-7" stroke-width="1.5"></i>
+            </div>
+            <p class="text-[16px] font-semibold text-ink">Pilih menu untuk melihat tren penjualan</p>
+            <p class="text-[13px] text-ink-muted mt-1">Ketuk salah satu menu pada daftar peringkat di atas untuk melihat grafik penjualan.</p>
+          </div>
+        `;
+      } else {
+        const series = buildSeries(o.period, 'qty', selectedMenu.id);
+        detailSectionHtml = `
+          <div class="bg-white border border-line rounded-[12px] p-4">
+            <div class="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-line flex-wrap">
+              <div>
+                <h2 class="text-[18px] font-semibold text-ink">Grafik Penjualan ${escapeHtml(selectedMenu.nama)}</h2>
+                <p class="text-[12px] text-ink-muted mt-0.5">${escapeHtml(formatPeriodLabel(o.period))}</p>
+              </div>
+              <div class="flex items-center gap-2 text-[12px] font-medium text-ink-muted">
+                <span class="inline-flex items-center">
+                  <span class="w-5 h-[2.5px] bg-primary inline-block rounded-full"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary -ml-3.5 border border-white"></span>
+                </span>
+                <span>Jumlah Terjual (porsi)</span>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              ${renderSingleLineSvg(series, { isCurrency: false, unitLabel: 'porsi' })}
+            </div>
+          </div>
+        `;
+      }
+
+      contentHtml = `
         <!-- Ranking Cards Side-by-Side (from WireFrame_ow02&3) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="bg-white border border-line rounded-[12px] p-4">
@@ -5441,6 +5400,59 @@
         </div>
 
         ${detailSectionHtml}
+      `;
+    }
+
+    mainEl.innerHTML = `
+      <section class="space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <h1 class="text-[24px] font-bold text-ink tracking-tight">Tren Menu</h1>
+        </div>
+
+        <!-- Timeline & Period Control Card (matching WireFrame_ow02&3) -->
+        <div class="bg-white border border-line rounded-[12px] p-4 space-y-4">
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class="text-[12px] font-semibold uppercase tracking-wider text-ink-muted">Timeline</span>
+              <div class="inline-flex flex-wrap p-1 bg-cream border border-line rounded-[8px] gap-1" role="tablist" aria-label="Timeline tren menu">
+                ${[
+                  { id: 'mingguan', label: 'Mingguan' },
+                  { id: 'bulanan', label: 'Bulanan' },
+                  { id: 'tahunan', label: 'Tahunan' },
+                  { id: 'kustom', label: 'Kustom' },
+                ]
+                  .map((t) => {
+                    const active = o.timeline === t.id;
+                    return `
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected="${active}"
+                        data-ow03-timeline="${t.id}"
+                        class="min-h-[44px] px-3.5 rounded-[6px] text-[13px] font-semibold whitespace-nowrap transition-colors ${
+                          active ? 'bg-primary text-white' : 'text-ink-muted hover:text-ink'
+                        }"
+                      >
+                        ${t.label}
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="btn-ow03-open-compare"
+              class="min-h-[44px] px-4 rounded-[8px] border border-primary bg-white text-primary hover:bg-primary/5 text-[14px] font-semibold inline-flex items-center gap-2 whitespace-nowrap transition-colors"
+            >
+              <i data-lucide="git-compare-arrows" class="w-4 h-4" stroke-width="1.5"></i>
+              <span>Bandingkan</span>
+            </button>
+          </div>
+          ${periodSectionHtml}
+        </div>
+        ${contentHtml}
       </section>
     `;
 
@@ -5475,12 +5487,19 @@
 
     const diffQty = Math.abs(s1.totalValue - s2.totalValue);
     const m1Higher = s1.totalValue > s2.totalValue;
+    const isSameMenu = m1.id === m2.id;
+    const legend1 = isSameMenu ? `${m1.nama} (${lbl1})` : m1.nama;
+    const legend2 = isSameMenu ? `${m2.nama} (${lbl2})` : m2.nama;
 
     let sentence = 'Tidak ada selisih';
     if (diffQty > 0) {
-      sentence = `Selisih: ${diffQty.toLocaleString('id-ID')} porsi lebih banyak terjual pada ${
-        m1Higher ? m1.nama : m2.nama
-      }`;
+      sentence = isSameMenu
+        ? `Selisih: ${diffQty.toLocaleString('id-ID')} porsi lebih banyak terjual pada ${
+            m1Higher ? `Periode 1 (${lbl1})` : `Periode 2 (${lbl2})`
+          }`
+        : `Selisih: ${diffQty.toLocaleString('id-ID')} porsi lebih banyak terjual pada ${
+            m1Higher ? m1.nama : m2.nama
+          }`;
     }
 
     mainEl.innerHTML = `
@@ -5552,11 +5571,11 @@
             <div class="flex items-center gap-4 text-[12px] font-medium text-ink-muted flex-wrap">
               <span class="inline-flex items-center gap-2">
                 <span class="w-6 h-[2.5px] bg-primary inline-block rounded-full"></span>
-                <span>${escapeHtml(m1.nama)}</span>
+                <span>${escapeHtml(legend1)}</span>
               </span>
               <span class="inline-flex items-center gap-2">
                 <span class="w-6 border-t-[2.5px] border-dashed border-accent inline-block"></span>
-                <span>${escapeHtml(m2.nama)}</span>
+                <span>${escapeHtml(legend2)}</span>
               </span>
             </div>
           </div>
@@ -5601,7 +5620,7 @@
       const baseP1 =
         reuseExisting && state.ow02.compareP1
           ? clonePeriod(state.ow02.compareP1)
-          : clonePeriod(state.ow02.period || getDefaultPeriod(state.ow02.timeline));
+          : clonePeriod(state.ow02.period || getDefaultPeriod(state.ow02.timeline || 'mingguan'));
       const baseP2 =
         reuseExisting && state.ow02.compareP2
           ? clonePeriod(state.ow02.compareP2)
@@ -5620,7 +5639,7 @@
       const baseP1 =
         reuseExisting && state.ow03.compareP1
           ? clonePeriod(state.ow03.compareP1)
-          : clonePeriod(state.ow03.period || getDefaultPeriod(state.ow03.timeline));
+          : clonePeriod(state.ow03.period || getDefaultPeriod(state.ow03.timeline || 'mingguan'));
       const baseP2 =
         reuseExisting && state.ow03.compareP2
           ? clonePeriod(state.ow03.compareP2)
@@ -6000,11 +6019,6 @@
       }
       if (!draft.menu2) {
         draft.menu2Error = 'Pilih menu terlebih dahulu';
-        ok = false;
-      }
-      if (draft.menu1 && draft.menu2 && draft.menu1 === draft.menu2) {
-        draft.menu2Error = 'Pilih dua menu yang berbeda';
-        draft.formError = 'Pilih dua menu yang berbeda.';
         ok = false;
       }
       if (!ok && !draft.formError) {
@@ -6481,7 +6495,5 @@
   // --------------------------------------------------------------------------
   // 19. INITIAL BOOTSTRAP
   // --------------------------------------------------------------------------
-  state.ow02.period = getDefaultPeriod(state.ow02.timeline);
-  state.ow03.period = getDefaultPeriod(state.ow03.timeline);
   render();
 })();
